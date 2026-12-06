@@ -48,6 +48,7 @@ const t = useTranslations(lang);
 
 const homePath = lang === 'en' ? '/' : '/ja/';
 const achievementsPath = lang === 'en' ? '/achievements/' : '/ja/achievements/';
+const projectsPath = lang === 'en' ? '/projects/' : '/ja/projects/';
 const blogPath = lang === 'en' ? '/blog/' : '/ja/blog/';
 const web3Path = lang === 'en' ? '/web3/' : '/ja/web3/';
 
@@ -129,6 +130,9 @@ const switcherLabel = lang === 'en' ? '日本語' : 'English';
           </a>
           <a href={achievementsPath} class:list={['topnav-link', { active: currentPath.includes('/achievements') }]}>
             {t('nav.achievements')}
+          </a>
+          <a href={projectsPath} class:list={['topnav-link', { active: currentPath.includes('/projects') }]}>
+            {t('nav.projects')}
           </a>
           <a href={blogPath} class:list={['topnav-link', { active: currentPath.includes('/blog') }]}>
             {t('nav.blog')}
@@ -366,6 +370,34 @@ const switcherLabel = lang === 'en' ? '日本語' : 'English';
   .ach-venue { font-size: 0.88rem; color: var(--muted); }
   .ach-note { font-size: 0.82rem; color: var(--muted); }
 
+  /* ---------- Projects ---------- */
+  .project-item {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: start;
+  }
+  .project-thumb {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--code-bg);
+  }
+  .project-thumb img,
+  .project-thumb svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-body { min-width: 0; }
+  .project-name { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; }
+  .project-name a { color: var(--ink); }
+  .project-desc { font-size: 0.9rem; color: var(--muted); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.3rem; font-size: 0.84rem; }
+
   /* ---------- Blog ---------- */
   .blog-list { display: flex; flex-direction: column; }
   .blog-item {
@@ -519,6 +551,7 @@ const switcherLabel = lang === 'en' ? '日本語' : 'English';
     .col-hung .section { grid-template-columns: 1fr; gap: 0.8rem; }
     .entry { flex-direction: column; gap: 0.1rem; }
     .blog-item { flex-direction: column; gap: 0.1rem; }
+    .project-item { grid-template-columns: 108px minmax(0, 1fr); gap: 0.9rem; }
     .detail-list { grid-template-columns: 1fr; gap: 0; }
     .detail-list dt { margin-top: 0.5rem; }
     .blog-post-title { font-size: 1.4rem; }
