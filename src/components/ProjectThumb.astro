@@ -1,0 +1,131 @@
+---
+// Thumbnail for a project: a local screenshot when one exists, otherwise a
+// generated cover in the site palette so every entry keeps the same 16:9 frame.
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const categoryLabel: Record<Project['category'], string> = {
+  software: 'SOFTWARE',
+  contribute: 'CONTRIBUTE',
+  other: 'OTHER',
+};
+
+const accent: Record<Project['category'], string> = {
+  software: '#1B4A8F',
+  contribute: '#8A4FB5',
+  other: '#6B7178',
+};
+
+// Break repository-style names at hyphens so long titles stay inside the card.
+// Prefer the most balanced split that keeps both lines within the limit.
+function wrapName(name: string, max = 19): string[] {
+  if (name.length <= max) return [name];
+
+  const cuts = [...name.matchAll(/-/g)].map(match => (match.index ?? 0) + 1);
+  const candidates = cuts
+    .map(cut => [name.slice(0, cut), name.slice(cut)])
+    .filter(([first, second]) => first.length <= max && second.length <= max);
+
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => Math.abs(a[0].length - a[1].length) - Math.abs(b[0].length - b[1].length));
+    return candidates[0];
+  }
+
+  // No usable hyphen: fall back to a greedy split and merge any overflow.
+  const chunks = name.split(/(?<=[-_])/);
+  const lines: string[] = [];
+  let line = '';
+  for (const chunk of chunks) {
+    if (line && (line + chunk).length > max) {
+      lines.push(line);
+      line = chunk;
+    } else {
+      line += chunk;
+    }
+  }
+  if (line) lines.push(line);
+  if (lines.length > 2) return [lines[0], lines.slice(1).join('')];
+  return lines;
+}
+
+const lines = wrapName(project.name);
+const longest = Math.max(...lines.map(line => line.length));
+const titleSize = longest > 22 ? 15 : longest > 18 ? 17 : 22;
+const initials = project.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
+---
+
+{project.thumb ? (
+  <img src={project.thumb} alt="" loading="lazy" decoding="async" width="800" height="450" />
+) : (
+  <svg viewBox="0 0 320 180" role="img" aria-label={project.name} preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="180" fill="#F4F5F7" />
+
+    <text
+      x="306"
+      y="158"
+      text-anchor="end"
+      font-family="Lato, sans-serif"
+      font-size="108"
+      font-weight="700"
+      fill={accent[project.category]}
+      opacity="0.06"
+    >
+      {initials}
+    </text>
+
+    <g stroke={accent[project.category]} stroke-width="1.4" fill="none" opacity="0.3">
+      {project.category === 'software' && (
+        <>
+          <rect x="218" y="48" width="88" height="74" rx="5" />
+          <path d="M218 62h88" />
+          <circle cx="226" cy="55" r="1.6" fill={accent[project.category]} stroke="none" />
+          <circle cx="232" cy="55" r="1.6" fill={accent[project.category]} stroke="none" />
+          <path d="M228 80h44M228 92h58M228 104h34M228 116h48" />
+        </>
+      )}
+      {project.category === 'contribute' && (
+        <g transform="translate(238 58)">
+          <circle cx="0" cy="34" r="4.5" />
+          <circle cx="54" cy="10" r="4.5" />
+          <circle cx="54" cy="58" r="4.5" />
+          <path d="M4 34h14c9 0 9-24 27-24h5M4 34h14c9 0 9 24 27 24h5" />
+        </g>
+      )}
+      {project.category === 'other' && (
+        <g fill={accent[project.category]} stroke="none" opacity="0.5">
+          {[0, 1, 2, 3].map(row => (
+            [0, 1, 2, 3].map(col => (
+              <circle cx={232 + col * 20} cy={58 + row * 20} r="1.3" />
+            ))
+          ))}
+        </g>
+      )}
+    </g>
+
+    <rect width="320" height="3" fill={accent[project.category]} opacity="0.9" />
+
+    <text x="18" y="28" font-family="Lato, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" fill={accent[project.category]}>
+      {categoryLabel[project.category]}
+    </text>
+
+    {lines.map((line, i) => (
+      <text
+        x="18"
+        y={76 + i * (titleSize + 5)}
+        font-family="Lato, sans-serif"
+        font-size={titleSize}
+        font-weight="700"
+        fill="#1A1D21"
+      >
+        {line}
+      </text>
+    ))}
+
+    <rect x="18" y="155" width="26" height="2" fill={accent[project.category]} opacity="0.65" />
+  </svg>
+)}
