@@ -25,13 +25,13 @@ export const site = {
   profileText: {
     en: [
       'CTO & Board Member at Chart Inc.',
-      'Ph.D. Student at The University of Osaka',
+      'Ph.D. Candidate at The University of Osaka',
       'Cram School Teacher',
       'Engineer — rocket & balloon systems, avionics, HPC, networks',
     ],
     ja: [
       'Chart株式会社 取締役',
-      '大阪大学大学院博士課程学生',
+      '大阪大学大学院博士課程',
       '塾講師',
       'エンジニア — ロケット・気球システム、電装、HPC、ネットワーク',
     ],

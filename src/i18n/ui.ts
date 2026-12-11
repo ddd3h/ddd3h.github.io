@@ -31,7 +31,7 @@ export const ui = {
     'sidebar.interests.photography': 'Photography',
     // ----- SEO metadata: every route needs its own title and description -----
     'meta.home.title': 'Daisuke Nishihama | 西濱大将',
-    'meta.home.description': 'Daisuke Nishihama — Ph.D. student in astrophysics at The University of Osaka, CTO and board member at Chart Inc., rocket development lead, and educator. Research on AGN feedback and galaxy evolution.',
+    'meta.home.description': 'Daisuke Nishihama — Ph.D. candidate in astrophysics at The University of Osaka, CTO and board member at Chart Inc., rocket development lead, and educator. Research on AGN feedback and galaxy evolution.',
     'meta.achievements.title': 'Achievements | Daisuke Nishihama',
     'meta.achievements.description': 'Papers, conference talks, poster presentations, and awards by Daisuke Nishihama, covering AGN feedback, galaxy evolution, and stratospheric balloon telemetry.',
     'meta.projects.title': 'Projects | Daisuke Nishihama',
@@ -45,7 +45,7 @@ export const ui = {
     'main.education': 'Education',
     'main.committees': 'Committee & Membership',
     'main.extra': 'Projects & Extra',
-    'main.profileText': 'Astrophysics graduate student and rocket engineer passionate about galaxy formation, AGN feedback, and space technology. Bridging computational astrophysics with hands-on rocket development and science outreach.',
+    'main.profileText': 'Astrophysics Ph.D. candidate and rocket engineer passionate about galaxy formation, AGN feedback, and space technology. Bridging computational astrophysics with hands-on rocket development and science outreach.',
     'exp.osaka': 'Graduate Researcher',
     'exp.osaka.org': 'The University of Osaka — Cosmic Evolution Group',
     'exp.osaka.desc': 'Developing AGN feedback models in cosmological simulations (CROCODILE). Investigating thermal AGN feedback effects on galaxy evolution using SPH and mesh-based codes. Presented at Japanese Astronomical Society meetings and international workshops.',

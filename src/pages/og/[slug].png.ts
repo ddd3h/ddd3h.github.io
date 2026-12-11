@@ -2,6 +2,11 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Profile icon: same favicon PNG as the site (public/favicon-512.png), inlined for satori.
+const avatarDataUri = `data:image/png;base64,${readFileSync(resolve('public/favicon-512.png')).toString('base64')}`;
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -143,21 +148,16 @@ export const GET: APIRoute = async ({ props }) => {
                     style: { display: 'flex', alignItems: 'center', gap: '12px' },
                     children: [
                       {
-                        type: 'div',
+                        type: 'img',
                         props: {
+                          src: avatarDataUri,
+                          width: 40,
+                          height: 40,
                           style: {
                             width: '40px',
                             height: '40px',
                             borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #2a6496, #3a85c8)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '20px',
-                            color: '#fff',
-                            fontWeight: 700,
                           },
-                          children: 'DN',
                         },
                       },
                       {

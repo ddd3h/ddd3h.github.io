@@ -155,6 +155,26 @@ export const projects: Project[] = [
 
   // ---------- Contribute ----------
   {
+    name: 'python-docs-ja',
+    en: 'Japanese translation of the official Python documentation. I contribute translation and review work to the Japanese edition published at docs.python.org/ja.',
+    ja: 'Python公式ドキュメントの日本語訳プロジェクト。docs.python.org/ja で公開されている日本語版に向けて、翻訳・レビューに参加している。',
+    tags: ['Python', 'Documentation', 'Translation'],
+    repo: 'https://github.com/python/python-docs-ja',
+    thumb: '/projects/python-docs-ja.webp',
+    links: [{ label: { en: 'Japanese docs', ja: '日本語版ドキュメント' }, url: 'https://docs.python.org/ja/' }],
+    category: 'contribute',
+  },
+  {
+    name: 'typst-jp',
+    en: 'Japanese edition of the official Typst documentation, maintained by the Typst Japanese Community. I contribute translation work to the Japanese site.',
+    ja: 'Typst Japanese Communityが維持する、Typst公式ドキュメントの日本語版。日本語サイトの翻訳に参加している。',
+    tags: ['Typst', 'Documentation', 'Translation'],
+    repo: 'https://github.com/typst-jp/docs',
+    thumb: '/projects/typst-jp.webp',
+    links: [{ label: { en: 'Japanese docs', ja: '日本語版ドキュメント' }, url: 'https://typst-jp.github.io/docs/' }],
+    category: 'contribute',
+  },
+  {
     name: 'TeXShop',
     en: 'Fork of the native macOS TeX editor and PDF previewer, tracked for local builds and the texshop.app site.',
     ja: 'macOSネイティブのTeXエディタ兼PDFプレビューアTeXShopのフォーク。ローカルビルドとtexshop.appサイト用に追跡している。',

@@ -27,3 +27,4 @@ pnpm-debug.log*
 .claude/
 .serena/
 .vscode/
+.tmp/
